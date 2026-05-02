@@ -1,0 +1,85 @@
+<% layout("layouts/boilerplate") -%>
+
+<body>
+
+    <h1>Create New Listing</h1>
+    <br>
+    <div class="row mt-3">
+
+        <div class="col-8 offset-2">
+
+    <form method="post" action="/listings">
+
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text"
+                   name="listing[title]"
+                   id="title"
+                   placeholder="Add a catchy title "
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="listing[description]"
+                      id="description"
+                      placeholder="Add a description "
+                      class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="image" class="form-label">Image URL</label>
+            <input type="text"
+                   name="listing[image]"
+                   id="image"
+                   placeholder="Image URL"
+                   class="form-control">
+        </div>
+
+        <div class="row">
+            <div class="mb-3 col-md-4">
+            <label for="price" class="form-label">Price</label>
+            <input type="number"
+                   name="listing[price]"
+                   id="price"
+                   placeholder="1200"
+                   class="form-control">
+        </div>
+
+        
+        <div class="mb-3 col-md-8">
+            <label for="country" class="form-label">Country</label>
+
+            <!-- FIXED NAME HERE -->
+            <input type="text"
+                   name="listing[country]"
+                   id="country"
+                   placeholder="India"
+                   class="form-control">
+        </div>
+        </div>
+
+         <div>
+            <label for="location" class="form-label">Location</label>
+            <input type="text"
+                   name="listing[location]"
+                   id="location"
+                   placeholder="Location"
+                   class="form-control">
+        </div>
+
+        <br><br>
+
+        <!-- FIXED BUTTON -->
+        <button type="submit" class="btn btn-dark add-btn mt-3">
+            Create Listing
+        </button>
+        
+
+    </form>
+
+    </div>
+
+    </div>
+
+</body>
