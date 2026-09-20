@@ -4,82 +4,150 @@
 
     <h1>Create New Listing</h1>
     <br>
-    <div class="row mt-3">
 
+    <div class="row mt-3">
         <div class="col-8 offset-2">
 
-    <form method="post" action="/listings">
+            <form
+                method="POST"
+                action="/listings"
+                novalidate
+                class="needs-validation"
+                enctype="multipart/form-data"
+            >
 
-        <div class="mb-3">
-            <label for="title" class="form-label">Title</label>
-            <input type="text"
-                   name="listing[title]"
-                   id="title"
-                   placeholder="Add a catchy title "
-                   class="form-control">
+                <!-- TITLE -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+
+                    <input
+                        type="text"
+                        name="listing[title]"
+                        id="title"
+                        placeholder="Add a catchy title"
+                        class="form-control"
+                        required
+                    >
+
+                    <div class="invalid-feedback">
+                        Please provide a title.
+                    </div>
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="listing[description]"
+                        id="description"
+                        placeholder="Add a description"
+                        class="form-control"
+                        required
+                    ></textarea>
+
+                    <div class="invalid-feedback">
+                        Please provide a description.
+                    </div>
+                </div>
+
+
+                <!-- IMAGE -->
+                <div class="mb-3">
+                    <label for="image" class="form-label">
+                        Upload Image
+                    </label>
+
+                    <input
+                        type="file"
+                        name="listingimage"
+                        id="image"
+                        class="form-control"
+                        required
+                    >
+                </div>
+
+
+                <!-- PRICE + COUNTRY -->
+                <div class="row">
+
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">
+                            Price
+                        </label>
+
+                        <input
+                            type="number"
+                            name="listing[price]"
+                            id="price"
+                            placeholder="1200"
+                            class="form-control"
+                            required
+                        >
+
+                        <div class="invalid-feedback">
+                            Please provide a price.
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">
+                            Country
+                        </label>
+
+                        <input
+                            type="text"
+                            name="listing[country]"
+                            id="country"
+                            placeholder="India"
+                            class="form-control"
+                            required
+                        >
+
+                        <div class="invalid-feedback">
+                            Please provide a country.
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- LOCATION -->
+                <div class="mb-3">
+                    <label for="location" class="form-label">
+                        Location
+                    </label>
+
+                    <input
+                        type="text"
+                        name="listing[location]"
+                        id="location"
+                        placeholder="Location"
+                        class="form-control"
+                        required
+                    >
+
+                    <div class="invalid-feedback">
+                        Please provide a location.
+                    </div>
+                </div>
+
+
+                <!-- BUTTON -->
+                <button
+                    type="submit"
+                    class="btn btn-dark add-btn mt-3"
+                >
+                    Create Listing
+                </button>
+
+            </form>
+
         </div>
-
-        <div class="mb-3">
-            <label for="description" class="form-label">Description</label>
-            <textarea name="listing[description]"
-                      id="description"
-                      placeholder="Add a description "
-                      class="form-control"></textarea>
-        </div>
-
-        <div class="mb-3">
-            <label for="image" class="form-label">Image URL</label>
-            <input type="text"
-                   name="listing[image]"
-                   id="image"
-                   placeholder="Image URL"
-                   class="form-control">
-        </div>
-
-        <div class="row">
-            <div class="mb-3 col-md-4">
-            <label for="price" class="form-label">Price</label>
-            <input type="number"
-                   name="listing[price]"
-                   id="price"
-                   placeholder="1200"
-                   class="form-control">
-        </div>
-
-        
-        <div class="mb-3 col-md-8">
-            <label for="country" class="form-label">Country</label>
-
-            <!-- FIXED NAME HERE -->
-            <input type="text"
-                   name="listing[country]"
-                   id="country"
-                   placeholder="India"
-                   class="form-control">
-        </div>
-        </div>
-
-         <div>
-            <label for="location" class="form-label">Location</label>
-            <input type="text"
-                   name="listing[location]"
-                   id="location"
-                   placeholder="Location"
-                   class="form-control">
-        </div>
-
-        <br><br>
-
-        <!-- FIXED BUTTON -->
-        <button type="submit" class="btn btn-dark add-btn mt-3">
-            Create Listing
-        </button>
-        
-
-    </form>
-
-    </div>
-
     </div>
 
 </body>
