@@ -29,15 +29,17 @@ const dbUrl = process.env.ATLASDB_URL;
 
 async function main() {
     await mongoose.connect(dbUrl);
+    console.log("Connected to database");
+
+    app.listen(process.env.PORT || 8080, "0.0.0.0", () => {
+        console.log("Server is running");
+    });
 }
 
-main()
-    .then(() => {
-        console.log("Connected to database");
-    })
-    .catch((err) => {
-        console.log("Error connecting to database:", err);
-    });
+main().catch((err) => {
+    console.error("Database connection error:", err);
+    process.exit(1);
+});
 
 
 // ================= VIEW ENGINE =================
@@ -199,10 +201,8 @@ app.use((err, req, res, next) => {
 
 // ================= SERVER =================
 
-// app.listen(8080, () => {
-
-//     console.log("Server is running on port 8080");
-
-// });
+app.listen(process.env.PORT || 8080, "0.0.0.0", () => {
+    console.log(`Server is running on port ${process.env.PORT || 8080}`);
+});
 
 module.exports = app;
